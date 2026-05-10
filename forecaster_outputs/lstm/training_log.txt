@@ -1,0 +1,9 @@
+device=cuda, params=323841, L=96, H_train=96, batch=256
+epoch  1  train_huber=0.3178  val_huber=0.3698  lr=0.00100  elapsed=2.6s
+epoch  2  train_huber=0.2533  val_huber=0.4163  lr=0.00100  elapsed=2.2s
+epoch  3  train_huber=0.2366  val_huber=0.3894  lr=0.00100  elapsed=2.3s
+epoch  4  train_huber=0.2247  val_huber=0.3893  lr=0.00050  elapsed=2.3s
+epoch  5  train_huber=0.2119  val_huber=0.3834  lr=0.00050  elapsed=2.3s
+epoch  6  train_huber=0.2047  val_huber=0.4057  lr=0.00050  elapsed=2.3s
+epoch  7  train_huber=0.1973  val_huber=0.4512  lr=0.00025  elapsed=2.3s
+early stop @ epoch 7  best val=0.3698

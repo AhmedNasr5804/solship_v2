@@ -1,0 +1,57 @@
+Seq2Seq GRU forecaster -- Site 1, 2025 test
+================================================================
+
+Device: cuda
+Model: GRU(hidden=128, layers=2, dropout=0.2)
+L=96  H_train=96  batch=256  lr=0.001
+Params: 323,841
+Train wall-clock: 18.4s   best val Huber: 0.3698
+
+Per-horizon comparison vs prior XGBoost results:
+     H  LSTM agg%  LSTM term%   XGB rec%  XGB direct%
+     1     61.95%      61.95%     47.05%         nan%
+     4     66.79%      70.18%     60.63%       64.18%
+    24     73.10%      80.55%     71.97%       75.82%
+    96     74.63%      82.20%     77.00%       70.20%
+
+Full metric blocks:
+
+  H = 1  (n_windows=34846, time=1.39s)
+    aggregate.rmse     = 0.9139
+    aggregate.mae      = 0.6638
+    aggregate.nrmse_pct = 61.9497
+    aggregate.bias     = -0.1919
+    terminal.rmse     = 0.9139
+    terminal.mae      = 0.6638
+    terminal.nrmse_pct = 61.9497
+    terminal.bias     = -0.1919
+
+  H = 4  (n_windows=8712, time=0.34s)
+    aggregate.rmse     = 0.9854
+    aggregate.mae      = 0.7113
+    aggregate.nrmse_pct = 66.7936
+    aggregate.bias     = -0.1535
+    terminal.rmse     = 1.0408
+    terminal.mae      = 0.7506
+    terminal.nrmse_pct = 70.1798
+    terminal.bias     = -0.1316
+
+  H = 24  (n_windows=1452, time=0.06s)
+    aggregate.rmse     = 1.0784
+    aggregate.mae      = 0.7813
+    aggregate.nrmse_pct = 73.1015
+    aggregate.bias     = -0.1063
+    terminal.rmse     = 1.1329
+    terminal.mae      = 0.8031
+    terminal.nrmse_pct = 80.5512
+    terminal.bias     = -0.0359
+
+  H = 96  (n_windows=363, time=0.02s)
+    aggregate.rmse     = 1.1010
+    aggregate.mae      = 0.8029
+    aggregate.nrmse_pct = 74.6271
+    aggregate.bias     = -0.0560
+    terminal.rmse     = 0.9317
+    terminal.mae      = 0.6710
+    terminal.nrmse_pct = 82.2036
+    terminal.bias     = 0.2181

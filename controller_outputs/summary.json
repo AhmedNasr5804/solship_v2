@@ -1,0 +1,47 @@
+{
+  "system": {
+    "cap_kwh": 16.0,
+    "p_batt_max": 8.0,
+    "p_grid_max": 6.0,
+    "eta": 0.9486832980505138,
+    "dt": 0.25,
+    "soc0": 0.5,
+    "terminal_value_eur_per_kwh": 0.2
+  },
+  "coverage_steps": 34848,
+  "bills_eur": {
+    "baseline_A_dataset": 1211.212500689425,
+    "baseline_B_no_battery": 1594.2950866590104,
+    "controller_H96": 1479.4902364567654,
+    "oracle_H96": 1201.1682159595366
+  },
+  "savings_vs_A_eur": {
+    "controller_H96": -268.27773576734035,
+    "oracle_H96": 10.044284729888432
+  },
+  "savings_vs_A_pct": {
+    "controller_H96": -22.149518405286937,
+    "oracle_H96": 0.8292751869858676
+  },
+  "extension1_horizon_sensitivity": {
+    "96": {
+      "bill_eur": 1479.4902364567654,
+      "savings_eur": -268.27773576734035,
+      "savings_pct": -22.149518405286937,
+      "compute_s": 118.44892144203186
+    },
+    "4": {
+      "bill_eur": 1593.6804142950011,
+      "savings_eur": -382.4679136055761,
+      "savings_pct": -31.57727594355858,
+      "compute_s": 15.504683017730713
+    },
+    "24": {
+      "bill_eur": 1491.0716525653834,
+      "savings_eur": -279.85915187595833,
+      "savings_pct": -23.105702072647187,
+      "compute_s": 26.705395936965942
+    }
+  },
+  "oracle_gap_eur": 278.3220204972288
+}

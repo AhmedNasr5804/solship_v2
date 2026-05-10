@@ -1,0 +1,114 @@
+LSTM fine-tune on Site 2 + point-to-point vs best XGB
+================================================================
+
+Fine-tune wall-clock: 56.5s   best val Huber: 0.4022
+
+Multi-horizon NRMSE on March 2026 (Site 2):
+     H  LSTM-FT %  terminal %
+     1     44.90%      44.90%
+     4     59.82%      70.61%
+    24     74.44%      94.26%
+    96     78.34%      46.35%
+
+Point-to-point H=96 (matched timestamps):
+  LSTM-FT  RMSE=2.5649  MAE=1.6981  NRMSE=78.76%  bias=-0.218
+  XGB best RMSE=2.4459  MAE=1.7424  NRMSE=75.11%  bias=+0.296
+  LSTM beats XGB at 56.9% of 2976 timestamps
+
+Win-rate by horizon step (% of windows where LSTM has lower abs error):
+  step   1  LSTM wins  25.8%
+  step   2  LSTM wins  35.5%
+  step   3  LSTM wins  54.8%
+  step   4  LSTM wins  64.5%
+  step   5  LSTM wins  61.3%
+  step   6  LSTM wins  54.8%
+  step   7  LSTM wins  35.5%
+  step   8  LSTM wins  38.7%
+  step   9  LSTM wins  41.9%
+  step  10  LSTM wins  45.2%
+  step  11  LSTM wins  48.4%
+  step  12  LSTM wins  51.6%
+  step  13  LSTM wins  54.8%
+  step  14  LSTM wins  80.6%
+  step  15  LSTM wins  90.3%
+  step  16  LSTM wins  96.8%
+  step  17  LSTM wins  90.3%
+  step  18  LSTM wins  90.3%
+  step  19  LSTM wins  87.1%
+  step  20  LSTM wins  93.5%
+  step  21  LSTM wins  96.8%
+  step  22  LSTM wins  96.8%
+  step  23  LSTM wins  93.5%
+  step  24  LSTM wins  90.3%
+  step  25  LSTM wins  90.3%
+  step  26  LSTM wins  80.6%
+  step  27  LSTM wins  83.9%
+  step  28  LSTM wins  67.7%
+  step  29  LSTM wins  64.5%
+  step  30  LSTM wins  45.2%
+  step  31  LSTM wins  64.5%
+  step  32  LSTM wins  51.6%
+  step  33  LSTM wins  61.3%
+  step  34  LSTM wins  48.4%
+  step  35  LSTM wins  61.3%
+  step  36  LSTM wins  25.8%
+  step  37  LSTM wins  38.7%
+  step  38  LSTM wins  22.6%
+  step  39  LSTM wins  25.8%
+  step  40  LSTM wins  19.4%
+  step  41  LSTM wins  32.3%
+  step  42  LSTM wins  38.7%
+  step  43  LSTM wins  54.8%
+  step  44  LSTM wins  41.9%
+  step  45  LSTM wins  41.9%
+  step  46  LSTM wins  48.4%
+  step  47  LSTM wins  35.5%
+  step  48  LSTM wins  32.3%
+  step  49  LSTM wins  32.3%
+  step  50  LSTM wins  35.5%
+  step  51  LSTM wins  41.9%
+  step  52  LSTM wins  51.6%
+  step  53  LSTM wins  58.1%
+  step  54  LSTM wins  51.6%
+  step  55  LSTM wins  51.6%
+  step  56  LSTM wins  41.9%
+  step  57  LSTM wins  35.5%
+  step  58  LSTM wins  38.7%
+  step  59  LSTM wins  48.4%
+  step  60  LSTM wins  38.7%
+  step  61  LSTM wins  45.2%
+  step  62  LSTM wins  54.8%
+  step  63  LSTM wins  48.4%
+  step  64  LSTM wins  41.9%
+  step  65  LSTM wins  58.1%
+  step  66  LSTM wins  54.8%
+  step  67  LSTM wins  45.2%
+  step  68  LSTM wins  48.4%
+  step  69  LSTM wins  61.3%
+  step  70  LSTM wins  58.1%
+  step  71  LSTM wins  64.5%
+  step  72  LSTM wins  67.7%
+  step  73  LSTM wins  64.5%
+  step  74  LSTM wins  67.7%
+  step  75  LSTM wins  67.7%
+  step  76  LSTM wins  61.3%
+  step  77  LSTM wins  64.5%
+  step  78  LSTM wins  61.3%
+  step  79  LSTM wins  54.8%
+  step  80  LSTM wins  61.3%
+  step  81  LSTM wins  58.1%
+  step  82  LSTM wins  58.1%
+  step  83  LSTM wins  51.6%
+  step  84  LSTM wins  54.8%
+  step  85  LSTM wins  58.1%
+  step  86  LSTM wins  58.1%
+  step  87  LSTM wins  54.8%
+  step  88  LSTM wins  51.6%
+  step  89  LSTM wins  58.1%
+  step  90  LSTM wins  51.6%
+  step  91  LSTM wins  45.2%
+  step  92  LSTM wins  58.1%
+  step  93  LSTM wins  80.6%
+  step  94  LSTM wins  80.6%
+  step  95  LSTM wins  87.1%
+  step  96  LSTM wins  80.6%

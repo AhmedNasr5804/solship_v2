@@ -1,0 +1,12 @@
+Training log
+============================================================
+train: MAE=0.3543 kW  RMSE=0.5300 kW  NRMSE=36.99%  bias=-0.0548  n=25,628
+val  : MAE=0.4829 kW  RMSE=0.7146 kW  NRMSE=44.69%  bias=+0.0000  n=8,832
+test : MAE=0.4759 kW  RMSE=0.6951 kW  NRMSE=47.05%  bias=-0.0572  n=34,941
+
+xgb_deep: best_iter=185 best_score=0.7262908843137968
+xgb_shallow: best_iter=243 best_score=0.7214166563009771
+xgb_robust: best_iter=200 best_score=0.46644396620357165
+lgb_huber: best_iter=None best_score=None
+
+ensemble weights: {'xgb_deep': 0.128880468157403, 'xgb_shallow': 0.2679901262092061, 'xgb_robust': 0.41927834215333365, 'lgb_huber': 0.18385106348005734}

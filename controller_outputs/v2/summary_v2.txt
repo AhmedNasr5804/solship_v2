@@ -1,0 +1,41 @@
+battery_controller_v2 -- Apr + Sep 2025
+================================================================
+
+Settings: SoC=0.5 reset each month, PV treated as known exogenous.
+Forecast: RecursiveRollingForecaster, stride-1 (fresh per step).
+
+Strategy                                    Total EUR   vs A EUR   vs A %
+---------------------------------------------------------------------------
+  Baseline A (reconstructed SoC)                   2.47      +0.00   +0.00% <-- BEST
+  Baseline B (no battery)                         68.95     -66.48 -2692.29%
+  Rule-based heuristic                            29.13     -26.67 -1079.85%
+  LP  H=1  K=1 stride-1 (15min)                   63.69     -61.22 -2479.26%
+  LP  H=4  K=1 stride-1 (1h)                      54.55     -52.08 -2109.02%
+  LP  H=16 K=1 stride-1 (4h)                      27.65     -25.18 -1019.85%
+  LP  H=24 K=1 stride-1 (6h)                      20.49     -18.02 -729.90%
+  LP  H=96 K=1 stride-1 (24h)                     15.98     -13.51 -547.26%
+  Oracle H=24 perfect foresight                    4.62      -2.15  -87.20%
+
+Per-month breakdown:
+  April 2025
+    Baseline A (reconstructed SoC)            : EUR    -5.39
+    Baseline B (no battery)                   : EUR    26.08
+    Rule-based heuristic                      : EUR     9.29
+    LP  H=1  K=1 stride-1 (15min)             : EUR    24.22
+    LP  H=4  K=1 stride-1 (1h)                : EUR    18.25
+    LP  H=16 K=1 stride-1 (4h)                : EUR     4.26
+    LP  H=24 K=1 stride-1 (6h)                : EUR     1.47
+    LP  H=96 K=1 stride-1 (24h)               : EUR    -0.05
+    Oracle H=24 perfect foresight             : EUR    -7.96
+
+  September 2025
+    Baseline A (reconstructed SoC)            : EUR     7.86
+    Baseline B (no battery)                   : EUR    42.87
+    Rule-based heuristic                      : EUR    19.85
+    LP  H=1  K=1 stride-1 (15min)             : EUR    39.47
+    LP  H=4  K=1 stride-1 (1h)                : EUR    36.30
+    LP  H=16 K=1 stride-1 (4h)                : EUR    23.40
+    LP  H=24 K=1 stride-1 (6h)                : EUR    19.03
+    LP  H=96 K=1 stride-1 (24h)               : EUR    16.04
+    Oracle H=24 perfect foresight             : EUR    12.59
+

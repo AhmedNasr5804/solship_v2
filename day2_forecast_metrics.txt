@@ -1,0 +1,31 @@
+Day 2 Surprise Dataset -- Forecast Metrics
+================================================================
+Site: Site 2 (second residential site, Italy)
+Dataset: 2nd DataSet.xlsx
+Test period: 2026-03-01 00:00 .. 2026-03-31 23:45 (2,976 timesteps)
+Resolution: 15 min
+
+1-Step Ahead Forecast (H=1)
+--------------------------------------------------
+RMSE  = 1.3208 kW
+MAE   = 0.8097 kW
+NRMSE = 40.41 %
+bias  = -0.0198 kW
+n     = 2,976
+
+Rolling-Horizon Forecast (H=96, causal MPC-ready)
+Best configuration: extended train (to 2026-02-14) + year-on-year features
+--------------------------------------------------
+NRMSE (all steps)    = 74.69 %
+RMSE  (all steps)    = 2.4439 kW
+Terminal step NRMSE  = 56.01 %
+
+Notes
+--------------------------------------------------
+- Site 2 schema: [timestamp, pv_p, load_p] -- no temperature, no price columns.
+  The same ensemble architecture (3x XGBoost + LightGBM Huber, NNLS weighting,
+  global bias correction) was applied with PV substituted for temperature as the
+  primary exogenous signal.
+- Training: 2024-11-25 to 2026-02-14 (Site 2 data only, no Site 1 data used).
+- Comparison: Site 1 2025 NRMSE = 47.05% (1-step); Site 2 March 2026 = 40.41%.
+  Site 2 generalises well despite higher absolute load (mean 2.67 kW vs 1.48 kW).

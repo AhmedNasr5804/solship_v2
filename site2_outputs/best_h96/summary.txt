@@ -1,0 +1,19 @@
+Site-2 best-effort H=96 March 2026
+================================================================
+
+Run summary:
+  train end: 2026-02-14 23:45:00
+  val:       2026-02-15 00:00:00 .. 2026-02-28 23:45:00 (14 days)
+  test:      2026-03-01 00:00:00 .. 2026-03-31 23:45:00
+
+Comparison vs prior baseline (rolling_horizon_site2.py):
+  prior baseline H=96 NRMSE:                              78.43%
+  A: extended train, no YoY      H=96 NRMSE:   74.70%   RMSE=2.4443
+  B: extended train + YoY        H=96 NRMSE:   74.69%   RMSE=2.4439
+  WINNER: B (extended + YoY)
+
+Terminal step (h=96) NRMSE for winner: 56.01%
+
+Operational use:
+  Re-issue forecast every 24h at 00:00.
+  Output: forecast_march2026_H96_best.csv (2976 rows)

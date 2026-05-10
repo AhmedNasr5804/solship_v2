@@ -1,0 +1,117 @@
+Site-2 causal rolling-horizon evaluation — March 2026
+================================================================
+
+Aggregate (every step inside every window):
+     H  windows   time_s     RMSE      MAE   NRMSE%     bias
+     1     2976     0.13   1.3210   0.8102    40.41  -0.0165
+     4      744     0.13   1.7628   1.1149    53.93  -0.0097
+    24      124     0.47   2.2436   1.4880    68.64  -0.0829
+    96       31     1.60   2.5634   1.7295    78.43  -0.0594
+
+Terminal step only (h = H, hardest single-step prediction):
+     H     RMSE      MAE   NRMSE%
+     1   1.3210   0.8102    40.41
+     4   2.1699   1.3869    64.02
+    24   2.7435   1.6528    89.99
+    96   1.0868   0.8807    57.05
+
+Operational choice: H = 96 (24 hours).
+Re-forecast and re-optimise once per day.
+
+Per-step NRMSE for H=96 (within-window compounding):
+  step   1 (  15 min):   18.76%
+  step   2 (  30 min):   14.89%
+  step   3 (  45 min):   19.04%
+  step   4 (  60 min):   20.81%
+  step   5 (  75 min):   18.63%
+  step   6 (  90 min):   19.16%
+  step   7 ( 105 min):   23.16%
+  step   8 ( 120 min):   59.73%
+  step   9 ( 135 min):   52.32%
+  step  10 ( 150 min):   50.83%
+  step  11 ( 165 min):   46.97%
+  step  12 ( 180 min):   44.83%
+  step  13 ( 195 min):   37.79%
+  step  14 ( 210 min):   33.63%
+  step  15 ( 225 min):   32.17%
+  step  16 ( 240 min):   36.61%
+  step  17 ( 255 min):   32.00%
+  step  18 ( 270 min):   31.75%
+  step  19 ( 285 min):   29.59%
+  step  20 ( 300 min):   33.91%
+  step  21 ( 315 min):   33.76%
+  step  22 ( 330 min):   29.26%
+  step  23 ( 345 min):   23.32%
+  step  24 ( 360 min):   23.30%
+  step  25 ( 375 min):   23.74%
+  step  26 ( 390 min):   29.41%
+  step  27 ( 405 min):   26.95%
+  step  28 ( 420 min):   27.33%
+  step  29 ( 435 min):   25.05%
+  step  30 ( 450 min):   31.45%
+  step  31 ( 465 min):   34.44%
+  step  32 ( 480 min):   50.45%
+  step  33 ( 495 min):   40.91%
+  step  34 ( 510 min):   45.31%
+  step  35 ( 525 min):   46.48%
+  step  36 ( 540 min):   45.09%
+  step  37 ( 555 min):   69.19%
+  step  38 ( 570 min):   56.38%
+  step  39 ( 585 min):   50.59%
+  step  40 ( 600 min):   51.52%
+  step  41 ( 615 min):   57.58%
+  step  42 ( 630 min):   50.81%
+  step  43 ( 645 min):   50.04%
+  step  44 ( 660 min):   59.08%
+  step  45 ( 675 min):   72.81%
+  step  46 ( 690 min):  100.98%
+  step  47 ( 705 min):  117.44%
+  step  48 ( 720 min):  136.36%
+  step  49 ( 735 min):  166.90%
+  step  50 ( 750 min):  161.85%
+  step  51 ( 765 min):  162.44%
+  step  52 ( 780 min):  167.87%
+  step  53 ( 795 min):  153.42%
+  step  54 ( 810 min):  145.19%
+  step  55 ( 825 min):  149.63%
+  step  56 ( 840 min):  182.14%
+  step  57 ( 855 min):  160.10%
+  step  58 ( 870 min):  133.22%
+  step  59 ( 885 min):   92.43%
+  step  60 ( 900 min):  104.13%
+  step  61 ( 915 min):   74.15%
+  step  62 ( 930 min):   91.22%
+  step  63 ( 945 min):   96.43%
+  step  64 ( 960 min):  107.17%
+  step  65 ( 975 min):  112.20%
+  step  66 ( 990 min):  114.81%
+  step  67 (1005 min):   97.68%
+  step  68 (1020 min):  102.90%
+  step  69 (1035 min):   84.62%
+  step  70 (1050 min):   74.18%
+  step  71 (1065 min):   77.27%
+  step  72 (1080 min):   90.24%
+  step  73 (1095 min):   78.90%
+  step  74 (1110 min):   79.00%
+  step  75 (1125 min):   86.93%
+  step  76 (1140 min):   89.45%
+  step  77 (1155 min):   82.81%
+  step  78 (1170 min):   82.73%
+  step  79 (1185 min):   88.02%
+  step  80 (1200 min):   94.83%
+  step  81 (1215 min):   81.98%
+  step  82 (1230 min):   77.30%
+  step  83 (1245 min):   70.65%
+  step  84 (1260 min):   50.56%
+  step  85 (1275 min):   48.92%
+  step  86 (1290 min):   50.79%
+  step  87 (1305 min):   37.00%
+  step  88 (1320 min):   33.70%
+  step  89 (1335 min):   35.13%
+  step  90 (1350 min):   32.54%
+  step  91 (1365 min):   31.50%
+  step  92 (1380 min):   32.65%
+  step  93 (1395 min):   33.40%
+  step  94 (1410 min):   30.59%
+  step  95 (1425 min):   31.73%
+  step  96 (1440 min):   33.25%

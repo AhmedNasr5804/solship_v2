@@ -1,0 +1,38 @@
+Site-1 controller -- Apr + Sep 2025
+================================================================
+
+Settings:
+  SoC = 0.5 at start of each month (per instructor note).
+  Controller: H=96, K=4 (hourly re-solve), terminal_value=0.
+  Forecast: rolling H=96 recursive (forecast_2025_recursive_H96.csv).
+
+Two-month totals:
+  Strategy                                     Bill EUR  Save vs A    Save %
+  Baseline A (reconstructed SoC)                   2.47      +0.00    +0.00%
+  Baseline A (dataset grid_p as-is)               -7.57     +10.03  +406.37%
+  Baseline B (no battery)                         68.95     -66.48 -2692.29%
+  Controller H=96 K=4                             36.50     -34.03 -1378.22%
+  Oracle (perfect foresight)                     -19.40     +21.86  +885.44%
+
+  Oracle gap: EUR 55.90 (255.7% of oracle savings missed)
+
+Per-month breakdown:
+  Month                 A_recon      A_raw          B       Ctrl     Oracle
+  April 2025              -5.39      -9.35      26.08      11.53     -19.40
+  September 2025           7.86       1.79      42.87      24.97       0.00
+
+Baseline A feasibility check:
+  April 2025
+    battery_p clipped to +-8.0 kW :     0 of 2880
+    SoC would have left [0,1]            :    89 of 2880
+    grid_p clipped to +-6.0 kW    :     0 of 2880
+    SoC range:    [0.000, 0.948]
+    end-of-month SoC: 0.539
+    bill diff (recon - raw): EUR +3.97
+  September 2025
+    battery_p clipped to +-8.0 kW :     0 of 2880
+    SoC would have left [0,1]            :   122 of 2880
+    grid_p clipped to +-6.0 kW    :     0 of 2880
+    SoC range:    [0.000, 0.902]
+    end-of-month SoC: 0.000
+    bill diff (recon - raw): EUR +6.07

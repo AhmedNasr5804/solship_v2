@@ -1,0 +1,44 @@
+Week-1-2026 forecast — training log
+============================================================
+
+Splits used:
+  train: 2024-01-01 .. 2025-09-30 23:45:00  (60,664 rows)
+  val:   2025-10-01 00:00:00 .. 2025-12-31 23:45:00  (8,737 rows)
+  forecast: 2026-01-01 00:00:00 .. 2026-01-07 23:45:00  (672 rows)
+
+Ensemble weights:
+  xgb_deep      0.2629
+  xgb_shallow   0.0000
+  xgb_robust    0.0000
+  lgb_huber     0.7371
+
+Global bias correction: +0.0137 kW
+
+Q4-2025 validation metrics:
+  ENSEMBLE   MAE=0.5284 kW  RMSE=0.7694 kW  NRMSE=45.67%  bias=+0.0000  n=8,737
+  xgb_deep     MAE=0.5395 kW  RMSE=0.7752 kW  NRMSE=46.02%  bias=+0.0002  n=8,737
+  xgb_shallow  MAE=0.5427 kW  RMSE=0.7773 kW  NRMSE=46.14%  bias=-0.0084  n=8,737
+  xgb_robust   MAE=0.5213 kW  RMSE=0.7878 kW  NRMSE=46.77%  bias=+0.0375  n=8,737
+  lgb_huber    MAE=0.5220 kW  RMSE=0.7702 kW  NRMSE=45.72%  bias=+0.0185  n=8,737
+
+Forecast wall-clock: 1.63 s
+Forecast horizon: H = 672 steps (= 7 days × 96)
+
+Blend strategy: w_recursive = 0.3
+  prediction = 0.3*recursive_ensemble + 0.7*seasonal_4wk_anchor
+
+4-week seasonal anchor source blocks (averaged at each timestep):
+  2025-12-18 00:00:00 .. 2025-12-24 23:45:00
+  2025-12-11 00:00:00 .. 2025-12-17 23:45:00
+  2025-12-04 00:00:00 .. 2025-12-10 23:45:00
+  2025-11-27 00:00:00 .. 2025-12-03 23:45:00
+
+Validation evidence for blend ratio (5 weekly forecasts in Q4 2025):
+  pure recursive:        ~108 % mean NRMSE
+  pure seasonal-4wk:      ~72 % mean NRMSE
+  w_rec=0.30 BLEND:       ~69 % mean NRMSE   <-- chosen
+
+Component statistics on the 2026 forecast:
+  recursive : mean=2.7336  std=0.2525  min=0.5410  max=3.0780
+  seasonal4w: mean=2.0960  std=0.7859  min=0.3025  max=4.6250
+  blended   : mean=2.2873  std=0.5707  min=0.9315  max=4.0726

@@ -1,0 +1,166 @@
+Rolling-Horizon Forecast Metrics — 2025 test set
+==============================================================================
+
+Section A — Per-method aggregate metrics across 2025
+------------------------------------------------------------------------------
+Method         H       MAE      RMSE    NRMSE%    time_s   n_win
+recursive      1    0.4760    0.6952     47.05      0.27   34941
+recursive      4    0.6655    0.8957     60.63      0.28    8735
+direct         4    0.7134    0.9532     64.18      0.02    8735
+hybrid         4    0.6318    0.8635     58.45      0.30    8735
+recursive     24    0.8243    1.0634     71.97      0.63    1455
+direct        24    0.7900    1.0683     75.82      0.00    1455
+hybrid        24    0.8243    1.0634     71.97      0.63    1455
+recursive     96    0.8899    1.1359     77.00      0.89     363
+direct        96    0.6096    0.7957     70.20      0.05     363
+hybrid        96    0.8925    1.2409     84.11      0.93     363
+
+Note: 'recursive' / 'hybrid' aggregate error across every step
+in every window (n_win × H samples).  'direct' reports only the
+terminal step at h=H of every window (n_win samples).
+
+
+Section B — Fair terminal-step comparison (everyone evaluated at h=H)
+------------------------------------------------------------------------------
+   H     recursive        direct        hybrid
+   1         47.05           nan           nan
+   4         68.29         64.18         64.18
+  24         79.57         75.82         79.57
+  96         78.30         70.20         70.20
+
+Lower NRMSE wins. Direct and hybrid usually beat pure
+recursive at long H because they don't compound errors.
+
+
+Section C — Per-step recursive NRMSE (error compounding inside window)
+------------------------------------------------------------------------------
+
+H=4:
+  step   1: NRMSE= 45.64%
+  step   2: NRMSE= 60.18%
+  step   3: NRMSE= 65.85%
+  step   4: NRMSE= 68.29%  <-- terminal
+
+H=24:
+  step   1: NRMSE= 46.96%
+  step   2: NRMSE= 60.13%
+  step   3: NRMSE= 67.50%
+  step   4: NRMSE= 70.10%
+  step   5: NRMSE= 67.99%
+  step   6: NRMSE= 71.25%
+  step   7: NRMSE= 70.19%
+  step   8: NRMSE= 72.00%
+  step   9: NRMSE= 73.18%
+  step  10: NRMSE= 74.38%
+  step  11: NRMSE= 72.05%
+  step  12: NRMSE= 73.20%
+  step  13: NRMSE= 74.16%
+  step  14: NRMSE= 76.38%
+  step  15: NRMSE= 77.71%
+  step  16: NRMSE= 74.17%
+  step  17: NRMSE= 75.51%
+  step  18: NRMSE= 74.76%
+  step  19: NRMSE= 73.95%
+  step  20: NRMSE= 70.23%
+  step  21: NRMSE= 69.01%
+  step  22: NRMSE= 75.79%
+  step  23: NRMSE= 78.79%
+  step  24: NRMSE= 79.57%  <-- terminal
+
+H=96:
+  step   1: NRMSE= 51.85%
+  step   2: NRMSE= 72.70%
+  step   3: NRMSE= 78.26%
+  step   4: NRMSE= 76.92%
+  step   5: NRMSE= 75.98%
+  step   6: NRMSE= 76.63%
+  step   7: NRMSE= 79.14%
+  step   8: NRMSE= 75.95%
+  step   9: NRMSE= 80.67%
+  step  10: NRMSE= 76.18%
+  step  11: NRMSE= 79.16%
+  step  12: NRMSE= 79.99%
+  step  13: NRMSE= 79.87%
+  step  14: NRMSE= 83.55%
+  step  15: NRMSE= 89.80%
+  step  16: NRMSE= 93.46%
+  step  17: NRMSE=100.63%
+  step  18: NRMSE= 98.69%
+  step  19: NRMSE= 88.50%
+  step  20: NRMSE= 80.04%
+  step  21: NRMSE= 85.06%
+  step  22: NRMSE=143.09%
+  step  23: NRMSE=168.75%
+  step  24: NRMSE=156.83%
+  step  25: NRMSE=125.65%
+  step  26: NRMSE=119.45%
+  step  27: NRMSE=110.58%
+  step  28: NRMSE=100.28%
+  step  29: NRMSE= 90.49%
+  step  30: NRMSE= 87.75%
+  step  31: NRMSE= 68.48%
+  step  32: NRMSE= 72.68%
+  step  33: NRMSE= 69.54%
+  step  34: NRMSE= 72.51%
+  step  35: NRMSE= 72.12%
+  step  36: NRMSE= 75.63%
+  step  37: NRMSE= 69.21%
+  step  38: NRMSE= 74.26%
+  step  39: NRMSE= 74.11%
+  step  40: NRMSE= 62.14%
+  step  41: NRMSE= 59.29%
+  step  42: NRMSE= 55.26%
+  step  43: NRMSE= 56.38%
+  step  44: NRMSE= 53.03%
+  step  45: NRMSE= 49.47%
+  step  46: NRMSE= 49.59%
+  step  47: NRMSE= 50.55%
+  step  48: NRMSE= 54.06%
+  step  49: NRMSE= 57.33%
+  step  50: NRMSE= 58.50%
+  step  51: NRMSE= 58.95%
+  step  52: NRMSE= 61.45%
+  step  53: NRMSE= 61.01%
+  step  54: NRMSE= 68.72%
+  step  55: NRMSE= 72.98%
+  step  56: NRMSE= 73.64%
+  step  57: NRMSE= 73.12%
+  step  58: NRMSE= 76.73%
+  step  59: NRMSE= 76.74%
+  step  60: NRMSE= 80.28%
+  step  61: NRMSE= 88.47%
+  step  62: NRMSE= 89.58%
+  step  63: NRMSE= 90.81%
+  step  64: NRMSE= 92.78%
+  step  65: NRMSE= 98.29%
+  step  66: NRMSE=100.95%
+  step  67: NRMSE=101.80%
+  step  68: NRMSE= 99.27%
+  step  69: NRMSE= 98.83%
+  step  70: NRMSE= 95.39%
+  step  71: NRMSE= 98.34%
+  step  72: NRMSE= 94.94%
+  step  73: NRMSE= 92.30%
+  step  74: NRMSE= 83.89%
+  step  75: NRMSE= 85.67%
+  step  76: NRMSE= 84.97%
+  step  77: NRMSE= 85.27%
+  step  78: NRMSE= 80.39%
+  step  79: NRMSE= 77.42%
+  step  80: NRMSE= 78.23%
+  step  81: NRMSE= 83.41%
+  step  82: NRMSE= 79.20%
+  step  83: NRMSE= 64.24%
+  step  84: NRMSE= 58.52%
+  step  85: NRMSE= 59.78%
+  step  86: NRMSE= 59.47%
+  step  87: NRMSE= 58.73%
+  step  88: NRMSE= 61.45%
+  step  89: NRMSE= 66.08%
+  step  90: NRMSE= 70.03%
+  step  91: NRMSE= 71.02%
+  step  92: NRMSE= 69.62%
+  step  93: NRMSE= 71.07%
+  step  94: NRMSE= 76.86%
+  step  95: NRMSE= 77.11%
+  step  96: NRMSE= 78.30%  <-- terminal

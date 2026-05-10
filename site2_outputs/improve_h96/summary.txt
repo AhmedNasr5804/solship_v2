@@ -1,0 +1,18 @@
+Site-2 H=96 improvement run
+================================================================
+
+Feb 2026 (val) component NRMSE:
+  Feb 2026 H=96 component scores:
+    recursive   RMSE=2.1553  NRMSE= 62.72%  bias=-0.221
+    direct      RMSE=2.6360  NRMSE= 76.71%  bias=-0.634
+    seasonal    RMSE=2.5293  NRMSE= 73.61%  bias=-0.471
+
+  best flat blend: rec=1.00  dir=0.00  seas=0.00  -> NRMSE=62.72%
+  schedule blend                                           -> NRMSE=71.84%
+  chosen: flat(rec=1.00, dir=0.00, seas=0.00)
+
+March 2026 (test) NRMSE @ H=96:
+  recursive     RMSE=2.5634  MAE=1.7295  NRMSE= 78.43%  bias=-0.059
+  direct        RMSE=2.6982  MAE=1.7764  NRMSE= 82.55%  bias=-0.096
+  seasonal      RMSE=2.8016  MAE=1.8395  NRMSE= 85.71%  bias=+0.167
+  blended       RMSE=2.5634  MAE=1.7295  NRMSE= 78.43%  bias=-0.059

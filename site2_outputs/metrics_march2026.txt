@@ -1,0 +1,72 @@
+Site-2 forecaster — train through 2026-02-28, predict 2026-03
+================================================================
+
+Train  ( 40896 rows): RMSE=0.8339  MAE=0.5085  NRMSE=32.23%  bias=+0.0495
+Val    (  2688 rows): RMSE=1.2570  MAE=0.7900  NRMSE=36.58%  bias=-0.0000
+Test   (  2976 rows): RMSE=1.3208  MAE=0.8097  NRMSE=40.41%  bias=-0.0198
+
+Ensemble weights:
+  xgb_deep       0.4804
+  xgb_shallow    0.2853
+  xgb_robust     0.0452
+  lgb_huber      0.1892
+
+Global bias correction: +0.065491 kW
+
+Features used (56):
+  - hour
+  - minute_of_day
+  - day_of_week
+  - day_of_month
+  - month
+  - quarter
+  - week_of_year
+  - is_weekend
+  - is_holiday
+  - hour_sin
+  - hour_cos
+  - dow_sin
+  - dow_cos
+  - month_sin
+  - month_cos
+  - doy_sin
+  - doy_cos
+  - is_F1
+  - is_F2
+  - is_F3
+  - load_lag_1
+  - load_lag_2
+  - load_lag_3
+  - load_lag_4
+  - load_lag_8
+  - load_lag_12
+  - load_lag_24
+  - load_lag_48
+  - load_lag_96
+  - load_lag_192
+  - load_lag_288
+  - load_lag_384
+  - load_lag_480
+  - load_lag_672
+  - load_mean_1h
+  - load_std_1h
+  - load_mean_24h
+  - load_std_24h
+  - load_max_24h
+  - load_min_24h
+  - load_mean_7d
+  - load_max_7d
+  - load_diff_lag1
+  - load_diff_lag4
+  - load_diff_lag96
+  - load_ratio_lag96
+  - load_same_hour_3d_mean
+  - load_same_hour_2w_mean
+  - pv_now
+  - pv_lag_1
+  - pv_lag_4
+  - pv_lag_96
+  - pv_mean_1h
+  - pv_mean_24h
+  - pv_max_24h
+  - pv_same_hour_3d_mean

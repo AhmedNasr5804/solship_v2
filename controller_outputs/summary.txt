@@ -1,0 +1,20 @@
+Site-1 battery dispatch controller -- 2025
+================================================================
+
+Coverage: 34848 / 34941 2025 timesteps (99.7%)
+
+Strategy                                Bill EUR    Save vs A    Save %
+Baseline A (dataset historical)          1211.21        +0.00    +0.00%
+Baseline B (zero intel)                  1594.30      -383.08   -31.63%
+Controller H=96                          1479.49      -268.28   -22.15%
+Controller H=4                           1593.68      -382.47   -31.58%
+Controller H=24                          1491.07      -279.86   -23.11%
+Oracle (perfect foresight)               1201.17       +10.04    +0.83%
+
+Oracle gap: EUR 278.32 (2770.9% of oracle savings missed)
+
+Extension 1 - controller savings vs horizon H:
+     H         bill     save EUR    save %  compute s
+    96      1479.49      -268.28   -22.15%    118.45s
+     4      1593.68      -382.47   -31.58%     15.50s
+    24      1491.07      -279.86   -23.11%     26.71s

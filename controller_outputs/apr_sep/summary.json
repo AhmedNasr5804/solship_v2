@@ -1,0 +1,62 @@
+{
+  "system": {
+    "cap_kwh": 16.0,
+    "p_batt_max": 8.0,
+    "p_grid_max": 6.0,
+    "eta": 0.9486832980505138,
+    "dt": 0.25,
+    "soc_initial_each_month": 0.5
+  },
+  "two_month_totals_eur": {
+    "baseline_A": 2.469357304410795,
+    "baseline_A_raw": -7.565331474999997,
+    "baseline_B": 68.95152912500001,
+    "controller": 36.50250352002618,
+    "oracle": -19.395374254498574
+  },
+  "savings_vs_A": {
+    "controller": -34.03314621561539,
+    "controller_pct": -1378.2187840870572,
+    "oracle": 21.86473155890937,
+    "oracle_pct": 885.4421966336881
+  },
+  "oracle_gap_eur": 55.89787777452476,
+  "per_month": {
+    "April 2025": {
+      "rows": 2880,
+      "baseline_A_recon": -5.386664922794605,
+      "baseline_A_raw": -9.353273349999998,
+      "baseline_B": 26.084608075,
+      "controller": 11.532945449752457,
+      "oracle": -19.397230139780127,
+      "feasibility_violations_baseline_A": {
+        "battery_clipped": 0,
+        "soc_left_bounds": 89,
+        "grid_clipped": 0
+      },
+      "soc_range_baseline_A": [
+        0.0,
+        0.9476950862817114
+      ],
+      "soc_end_baseline_A": 0.5392342218432958
+    },
+    "September 2025": {
+      "rows": 2880,
+      "baseline_A_recon": 7.8560222272054,
+      "baseline_A_raw": 1.787941875000001,
+      "baseline_B": 42.86692105,
+      "controller": 24.96955807027372,
+      "oracle": 0.0018558852815537819,
+      "feasibility_violations_baseline_A": {
+        "battery_clipped": 0,
+        "soc_left_bounds": 122,
+        "grid_clipped": 0
+      },
+      "soc_range_baseline_A": [
+        0.0,
+        0.9019244111900034
+      ],
+      "soc_end_baseline_A": 0.0
+    }
+  }
+}

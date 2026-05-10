@@ -1,0 +1,17 @@
+FINE-TUNE on Site-2  device=cuda  params=323841
+L=96 H_train=96 batch=256 lr=0.0003 max_ep=30 patience=8
+epoch  1  train_huber=0.2873  val_huber=0.4724  lr=0.00030  elapsed=4.0s
+epoch  2  train_huber=0.2621  val_huber=0.4327  lr=0.00030  elapsed=3.7s
+epoch  3  train_huber=0.2517  val_huber=0.4195  lr=0.00030  elapsed=3.8s
+epoch  4  train_huber=0.2448  val_huber=0.4174  lr=0.00030  elapsed=3.8s
+epoch  5  train_huber=0.2386  val_huber=0.4086  lr=0.00030  elapsed=3.7s
+epoch  6  train_huber=0.2329  val_huber=0.4022  lr=0.00030  elapsed=3.7s
+epoch  7  train_huber=0.2272  val_huber=0.4120  lr=0.00030  elapsed=3.8s
+epoch  8  train_huber=0.2224  val_huber=0.4254  lr=0.00030  elapsed=3.8s
+epoch  9  train_huber=0.2175  val_huber=0.4386  lr=0.00015  elapsed=3.9s
+epoch 10  train_huber=0.2122  val_huber=0.4420  lr=0.00015  elapsed=3.9s
+epoch 11  train_huber=0.2090  val_huber=0.4739  lr=0.00015  elapsed=4.0s
+epoch 12  train_huber=0.2063  val_huber=0.4623  lr=0.00007  elapsed=4.0s
+epoch 13  train_huber=0.2027  val_huber=0.4523  lr=0.00007  elapsed=4.1s
+epoch 14  train_huber=0.2011  val_huber=0.4625  lr=0.00007  elapsed=4.0s
+early stop @ epoch 14  best val=0.4022
